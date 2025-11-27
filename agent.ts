@@ -165,6 +165,13 @@ app.get('/', (req: Request, res: Response) => {
 async function createPullRequest(repoName: string, owner: string, runId: number, originalBranch: string) {
     try {
         const git = simpleGit(CURRENT_REPO_PATH);
+        
+        // --- NEW: CONFIGURE GIT IDENTITY ---
+        console.log(`[PR] Configuring Git Identity...`);
+        await git.addConfig('user.name', 'AutoFix Agent');
+        await git.addConfig('user.email', 'agent@autofix.bot');
+        // -----------------------------------
+
         const branchName = `autofix-${runId}`;
 
         console.log(`[PR] Creating branch ${branchName}...`);
